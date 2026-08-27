@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Request deletion of your Waloo account." />
+    <title>Waloo — Delete My Account</title>
+    <link rel="icon" type="image/png" href="../assets/logo.png" />
+    <link rel="alternate" hreflang="fr" href="https://waloo-app.pages.dev/delete-account.html" />
+    <link rel="alternate" hreflang="en" href="https://waloo-app.pages.dev/en/delete-account.html" />
+    <link rel="alternate" hreflang="ar" href="https://waloo-app.pages.dev/ar/delete-account.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Roboto+Slab:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../script.js"></script>
+</head>
+
+<body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <header class="site-shell topbar">
+        <a class="brand" href="./" aria-label="Waloo home">
+            <img src="../assets/logo.png" alt="" class="brand-mark" />
+            <div><strong>Waloo</strong><span>Nothing is lost, everything is transformed</span></div>
+        </a>
+        <nav class="nav">
+            <a class="nav-link" href="./">Home</a>
+            <a class="nav-link" href="./features.html">Features</a>
+            <a class="nav-link" href="./roles.html">Roles</a>
+            <a class="nav-link" href="./story.html">Story</a>
+            <a class="nav-link" href="./contact.html">Contact</a>
+            <a class="nav-link" href="./blog.html">Blog</a>
+            <a class="nav-link" href="./join.html">Join</a>
+        </nav>
+    </header>
+    <main class="site-shell page">
+        <section class="page-head reveal">
+            <p class="eyebrow">Privacy</p>
+            <h1>Delete My Account</h1>
+            <p class="lede">Enter your email address below to send an account deletion request. Our team will process
+                your request within 48 hours.</p>
+        </section>
+        <section class="contact-layout">
+            <article class="contact-card reveal" style="max-width: 520px; margin: 0 auto;">
+                <h2>Deletion Request</h2>
+                <p style="margin-bottom: 1.5rem; color: #64748b; font-size: 0.9rem; line-height: 1.6;">
+                    By deleting your account, all your personal data, bookings, credits, and history will be permanently
+                    erased. This action is irreversible.
+                </p>
+                <div style="margin-bottom: 1rem;">
+                    <label for="email"
+                        style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.5rem;">Email
+                        address</label>
+                    <input type="email" id="email" placeholder="your@email.com" required
+                        style="width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; outline: none; transition: border-color 0.2s;"
+                        onfocus="this.style.borderColor='#059669'" onblur="this.style.borderColor='#e2e8f0'" />
+                </div>
+                <button onclick="sendDeletionRequest()"
+                    style="width: 100%; padding: 0.9rem; border-radius: 12px; background: #dc2626; color: white; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: transform 0.2s, background 0.2s;"
+                    onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'"
+                    onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                    🗑️ Send Deletion Request
+                </button>
+                <p
+                    style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.5;">
+                    You will be redirected to WhatsApp to confirm your request. Our team will verify your identity
+                    before proceeding.
+                </p>
+            </article>
+        </section>
+    </main>
+    <script>
+        function sendDeletionRequest() {
+            const email = document.getElementById('email').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            const message = encodeURIComponent(
+                `Hello, I would like to delete my Waloo account.\n\n` +
+                `📧 Account email: ${email}\n\n` +
+                `I understand this action is irreversible and all my data will be deleted.\n\n` +
+                `Please process my request.`
+            );
+            window.open(`https://wa.me/213557368748?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+
+</html>

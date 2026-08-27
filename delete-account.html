@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Demandez la suppression de votre compte Waloo." />
+  <title>Waloo — Supprimer mon compte</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="alternate" hreflang="fr" href="https://waloo-app.pages.dev/delete-account.html" />
+  <link rel="alternate" hreflang="en" href="https://waloo-app.pages.dev/en/delete-account.html" />
+  <link rel="alternate" hreflang="ar" href="https://waloo-app.pages.dev/ar/delete-account.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Roboto+Slab:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./script.js"></script>
+</head>
+
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <header class="site-shell topbar">
+    <a class="brand" href="./" aria-label="Accueil Waloo">
+      <img src="./assets/logo.png" alt="" class="brand-mark" />
+      <div><strong>Waloo</strong><span>Rien ne se perd, tout se transforme</span></div>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="./">Accueil</a>
+      <a class="nav-link" href="./features.html">Fonctionnalités</a>
+      <a class="nav-link" href="./roles.html">Rôles</a>
+      <a class="nav-link" href="./story.html">Histoire</a>
+      <a class="nav-link" href="./contact.html">Contact</a>
+      <a class="nav-link" href="./blog.html">Blog</a>
+      <a class="nav-link" href="./join.html">Partenaires</a>
+    </nav>
+  </header>
+  <main class="site-shell page">
+    <section class="page-head reveal">
+      <p class="eyebrow">Confidentialité</p>
+      <h1>Supprimer mon compte</h1>
+      <p class="lede">Entrez votre adresse e-mail ci-dessous pour envoyer une demande de suppression de compte. Notre équipe traitera votre demande dans les 48 heures.</p>
+    </section>
+    <section class="contact-layout">
+      <article class="contact-card reveal" style="max-width: 520px; margin: 0 auto;">
+        <h2>Demande de suppression</h2>
+        <p style="margin-bottom: 1.5rem; color: #64748b; font-size: 0.9rem; line-height: 1.6;">
+          En supprimant votre compte, toutes vos données personnelles, réservations, crédits et historique seront définitivement effacés. Cette action est irréversible.
+        </p>
+        <div style="margin-bottom: 1rem;">
+          <label for="email" style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.5rem;">Adresse e-mail</label>
+          <input type="email" id="email" placeholder="votre@email.com" required
+            style="width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; outline: none; transition: border-color 0.2s;"
+            onfocus="this.style.borderColor='#059669'" onblur="this.style.borderColor='#e2e8f0'" />
+        </div>
+        <button onclick="sendDeletionRequest()"
+          style="width: 100%; padding: 0.9rem; border-radius: 12px; background: #dc2626; color: white; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: transform 0.2s, background 0.2s;"
+          onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'"
+          onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+          🗑️ Envoyer la demande de suppression
+        </button>
+        <p style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.5;">
+          Vous serez redirigé vers WhatsApp pour confirmer votre demande. Notre équipe vous contactera pour vérifier votre identité avant de procéder.
+        </p>
+      </article>
+    </section>
+  </main>
+  <script>
+    function sendDeletionRequest() {
+      const email = document.getElementById('email').value.trim();
+      if (!email || !email.includes('@')) {
+        alert('Veuillez entrer une adresse e-mail valide.');
+        return;
+      }
+      const message = encodeURIComponent(
+        `Bonjour, je souhaite supprimer mon compte Waloo.\n\n` +
+        `📧 Email du compte : ${email}\n\n` +
+        `Je comprends que cette action est irréversible et que toutes mes données seront supprimées.\n\n` +
+        `Merci de traiter ma demande.`
+      );
+      window.open(`https://wa.me/213557368748?text=${message}`, '_blank');
+    }
+  </script>
+</body>
+
+</html>
