@@ -41,21 +41,18 @@
         <section class="page-head reveal">
             <p class="eyebrow">Privacy</p>
             <h1>Delete My Account</h1>
-            <p class="lede">Enter your email address below to send an account deletion request. Our team will process
-                your request within 48 hours.</p>
+            <p class="lede">Fastest: delete your account directly in the Waloo app. If you can no longer access the app, send us a request below and we will process it within 48 hours.</p>
         </section>
         <section class="contact-layout">
             <article class="contact-card reveal" style="max-width: 520px; margin: 0 auto;">
                 <h2>Deletion Request</h2>
-                <p style="margin-bottom: 1.5rem; color: #64748b; font-size: 0.9rem; line-height: 1.6;">
-                    By deleting your account, all your personal data, bookings, credits, and history will be permanently
-                    erased. This action is irreversible.
-                </p>
+                <div style="margin-bottom: 1.25rem; padding: 1rem 1.1rem; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; font-size: 0.9rem; line-height: 1.6;"><strong>In the app:</strong> Settings → Delete my account. Deletion is immediate.</div>
+                <div style="margin-bottom: 1.5rem; color: #475569; font-size: 0.88rem; line-height: 1.6;"><p><strong>What is deleted:</strong> your profile (name, email, phone, address, location), your photo, identity documents (KYC), reviews, favorites, support tickets and attachments, and your notification token. Files are removed from our servers within 24 hours.</p><p style="margin-top:.5rem;"><strong>What is kept:</strong> the history of transactions, bookings and payments, in anonymised form (no name or email), for as long as our accounting and legal obligations require.</p><p style="margin-top:.5rem;"><strong>Please note:</strong> any remaining credit balance is lost and deletion cannot be undone.</p></div>
                 <div style="margin-bottom: 1rem;">
                     <label for="email"
                         style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.5rem;">Email
                         address</label>
-                    <input type="email" id="email" placeholder="your@email.com" required
+                    <input type="email" id="email" autocomplete="email" onkeydown="if (event.key === 'Enter') sendDeletionRequest()" placeholder="your@email.com" required
                         style="width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; outline: none; transition: border-color 0.2s;"
                         onfocus="this.style.borderColor='#059669'" onblur="this.style.borderColor='#e2e8f0'" />
                 </div>
@@ -65,10 +62,10 @@
                     onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
                     🗑️ Send Deletion Request
                 </button>
+                <button type="button" onclick="sendDeletionEmail()" style="width: 100%; margin-top: 0.75rem; padding: 0.85rem; border-radius: 12px; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.95rem; border: 2px solid #e2e8f0; cursor: pointer;">✉ Send the request by email</button>
                 <p
                     style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.5;">
-                    You will be redirected to WhatsApp to confirm your request. Our team will verify your identity
-                    before proceeding.
+                    You will be redirected to WhatsApp (or your email app). For your security, we check that the request comes from the account holder before deleting anything.
                 </p>
             </article>
         </section>
@@ -86,7 +83,13 @@
                 `I understand this action is irreversible and all my data will be deleted.\n\n` +
                 `Please process my request.`
             );
-            window.open(`https://wa.me/213557368748?text=${message}`, '_blank');
+            window.open(`https://wa.me/213557368748?text=${message}`, '_blank', 'noopener');
+        }
+
+        function sendDeletionEmail() {
+            const email = document.getElementById('email').value.trim();
+            if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+            window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('Delete my Waloo account') + '&body=Hello,%0D%0A%0D%0AI would like to delete my Waloo account.%0D%0AAccount email: ' + encodeURIComponent(email);
         }
     </script>
 </body>

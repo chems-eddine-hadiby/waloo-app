@@ -41,20 +41,18 @@
         <section class="page-head reveal">
             <p class="eyebrow">الخصوصية</p>
             <h1>حذف حسابي</h1>
-            <p class="lede">أدخل بريدك الإلكتروني أدناه لإرسال طلب حذف حسابك. سيعالج فريقنا طلبك خلال 48 ساعة.</p>
+            <p class="lede">الطريقة الأسرع: احذف حسابك مباشرة من تطبيق Waloo. إذا لم تعد قادراً على الوصول إلى التطبيق، أرسل لنا طلباً أدناه وسنعالجه خلال 48 ساعة.</p>
         </section>
         <section class="contact-layout">
             <article class="contact-card reveal" style="max-width: 520px; margin: 0 auto;">
                 <h2>طلب الحذف</h2>
-                <p style="margin-bottom: 1.5rem; color: #64748b; font-size: 0.9rem; line-height: 1.8;">
-                    بحذف حسابك، ستُمحى جميع بياناتك الشخصية وحجوزاتك ورصيدك وسجلك نهائياً. هذا الإجراء لا يمكن التراجع
-                    عنه.
-                </p>
+                <div style="margin-bottom: 1.25rem; padding: 1rem 1.1rem; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; font-size: 0.9rem; line-height: 1.6;"><strong>من داخل التطبيق:</strong> الإعدادات ← حذف حسابي. يتم الحذف فوراً.</div>
+                <div style="margin-bottom: 1.5rem; color: #475569; font-size: 0.88rem; line-height: 1.6;"><p><strong>ما يتم حذفه:</strong> ملفك الشخصي (الاسم، البريد الإلكتروني، الهاتف، العنوان، الموقع)، صورتك، وثائق الهوية (KYC)، تقييماتك، المفضلة، تذاكر الدعم ومرفقاتها، ورمز الإشعارات. تُحذف الملفات من خوادمنا خلال 24 ساعة.</p><p style="margin-top:.5rem;"><strong>ما يتم الاحتفاظ به:</strong> سجل المعاملات والحجوزات والمدفوعات بشكل مجهول الهوية (دون اسم أو بريد إلكتروني)، للمدة التي تفرضها التزاماتنا المحاسبية والقانونية.</p><p style="margin-top:.5rem;"><strong>تنبيه:</strong> يُفقد رصيد النقاط المتبقي ولا يمكن التراجع عن الحذف.</p></div>
                 <div style="margin-bottom: 1rem;">
                     <label for="email"
                         style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.5rem;">البريد
                         الإلكتروني</label>
-                    <input type="email" id="email" placeholder="your@email.com" required
+                    <input type="email" id="email" autocomplete="email" onkeydown="if (event.key === 'Enter') sendDeletionRequest()" placeholder="your@email.com" required
                         style="width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; outline: none; transition: border-color 0.2s; text-align: right;"
                         onfocus="this.style.borderColor='#059669'" onblur="this.style.borderColor='#e2e8f0'" />
                 </div>
@@ -64,9 +62,10 @@
                     onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
                     🗑️ إرسال طلب الحذف
                 </button>
+                <button type="button" onclick="sendDeletionEmail()" style="width: 100%; margin-top: 0.75rem; padding: 0.85rem; border-radius: 12px; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.95rem; border: 2px solid #e2e8f0; cursor: pointer;">✉ إرسال الطلب عبر البريد الإلكتروني</button>
                 <p
                     style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.8;">
-                    سيتم توجيهك إلى واتساب لتأكيد طلبك. سيتواصل فريقنا معك للتحقق من هويتك قبل المتابعة.
+                    سيتم توجيهك إلى واتساب (أو تطبيق البريد). حفاظاً على أمانك، نتحقق من أن الطلب صادر عن صاحب الحساب قبل حذف أي شيء.
                 </p>
             </article>
         </section>
@@ -84,7 +83,13 @@
                 `أفهم أن هذا الإجراء لا رجعة فيه وسيتم حذف جميع بياناتي.\n\n` +
                 `يرجى معالجة طلبي.`
             );
-            window.open(`https://wa.me/213557368748?text=${message}`, '_blank');
+            window.open(`https://wa.me/213557368748?text=${message}`, '_blank', 'noopener');
+        }
+
+        function sendDeletionEmail() {
+            const email = document.getElementById('email').value.trim();
+            if (!email || !email.includes('@')) { alert('يرجى إدخال بريد إلكتروني صحيح.'); return; }
+            window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('حذف حسابي في Waloo') + '&body=مرحباً،%0D%0A%0D%0Aأود حذف حسابي في Waloo.%0D%0Aبريد الحساب: ' + encodeURIComponent(email);
         }
     </script>
 </body>
