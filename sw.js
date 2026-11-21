@@ -5,7 +5,7 @@
 // Static assets (css/js/images): served from cache, refreshed in the background.
 //
 // Bump CACHE_VERSION when you want every visitor's cache wiped.
-const CACHE_VERSION = 'waloo-2026-11-21';
+const CACHE_VERSION = 'waloo-2026-11-22';
 const scope = self.registration.scope; // works at / and under a sub-path
 
 self.addEventListener('install', (event) => {

@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Language switcher with flags — inject into nav
+  // Language / path detection
   const currentPath = window.location.pathname;
   const isEn = currentPath.includes('/en/');
   const isAr = currentPath.includes('/ar/');
@@ -100,37 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sitePrefix = (isEn || isAr) ? '../' : './';
 
-  // Determine current page name
-  const pathParts = currentPath.split('/');
-  const currentPage = pathParts[pathParts.length - 1] || '';
-  const pageName = currentPage === '' ? '' : currentPage;
 
-  // Build language URLs for current page
-  const frUrl = isFr ? (pageName || './') : `${sitePrefix}${pageName}`;
-  const enUrl = isEn ? (pageName || './') : `${sitePrefix}en/${pageName}`;
-  const arUrl = isAr ? (pageName || './') : `${sitePrefix}ar/${pageName}`;
-
-  // Replace existing language links with flag-based switcher
-  if (nav) {
-    // Remove old EN/FR/AR text links
-    nav.querySelectorAll('.nav-link').forEach((link) => {
-      const text = link.textContent.trim();
-      if (text === 'EN' || text === 'FR' || text === 'AR') {
-        link.remove();
-      }
-    });
-
-    // Create flag switcher container
-    const langSwitcher = document.createElement('div');
-    langSwitcher.className = 'lang-switcher';
-    langSwitcher.innerHTML = `
-      <a href="${frUrl}" class="lang-flag ${isFr ? 'is-active' : ''}" title="Français" aria-label="Français">🇫🇷</a>
-      <a href="${enUrl}" class="lang-flag ${isEn ? 'is-active' : ''}" title="English" aria-label="English">🇬🇧</a>
-      <a href="${arUrl}" class="lang-flag ${isAr ? 'is-active' : ''}" title="العربية" aria-label="العربية">🇩🇿</a>
-    `;
-    nav.appendChild(langSwitcher);
-  }
-
+  // Language switcher is static HTML in each page header (no JS injection).
   // Auto-generate footer
   const footer = document.querySelector('.site-footer');
   if (!footer) {

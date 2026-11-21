@@ -1463,80 +1463,43 @@ button:focus-visible,
 }
 
 
-/* Language flag switcher */
+/* Language switcher (static, no JS) */
 .lang-switcher {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-left: 8px;
-  padding-left: 12px;
-  border-left: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
 }
-
-[dir="rtl"] .lang-switcher {
-  margin-left: 0;
-  margin-right: 8px;
-  padding-left: 0;
-  padding-right: 12px;
-  border-left: none;
-  border-right: 1px solid var(--line);
+.lang-link {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 250ms var(--ease), background-color 250ms var(--ease);
 }
-
-.lang-flag {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 28px;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  transition: border-color 250ms var(--ease), transform 250ms var(--ease), box-shadow 250ms var(--ease);
-  opacity: 0.7;
+.lang-link:hover {
+  color: var(--emerald);
+  background: rgba(5, 150, 105, 0.1);
 }
-
-.lang-flag:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  border-color: rgba(5, 150, 105, 0.3);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+.lang-link[aria-current="page"] {
+  color: #fff;
+  background: var(--emerald);
 }
-
-.lang-flag.is-active {
-  opacity: 1;
-  border-color: var(--emerald);
-  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
-}
-
-.lang-flag svg {
-  width: 100%;
-  height: 100%;
-}
-
 @media (max-width: 720px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
   .lang-switcher {
-    flex-direction: row;
-    justify-content: center;
-    margin: 8px 0 0;
-    padding: 12px 0 0;
-    border-left: none;
-    border-top: 1px solid var(--line);
-    gap: 12px;
-  }
-
-  [dir="rtl"] .lang-switcher {
-    border-right: none;
-    border-top: 1px solid var(--line);
-    padding-right: 0;
-    margin-right: 0;
-  }
-
-  .lang-flag {
-    width: 42px;
-    height: 32px;
+    margin-inline-start: auto;
   }
 }
-
 /* Remove old lang-pill styles since we use flags now */
 .lang-pill {
   display: none !important;
