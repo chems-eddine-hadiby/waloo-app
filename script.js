@@ -100,6 +100,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sitePrefix = (isEn || isAr) ? '../' : './';
 
+  // Give every page a single, consistent primary action without duplicating
+  // markup across the localized static pages.
+  const siteHeader = document.querySelector('.topbar');
+  if (siteHeader && !siteHeader.querySelector('.topbar-action')) {
+    const action = document.createElement('a');
+    action.className = 'topbar-action';
+    action.href = 'https://play.google.com/store/apps/details?id=com.waloo.app';
+    action.target = '_blank';
+    action.rel = 'noopener';
+    action.textContent = isAr ? 'حمّل التطبيق' : (isFr ? 'Télécharger l’app' : 'Get the app');
+    action.setAttribute('aria-label', action.textContent);
+    siteHeader.appendChild(action);
+  }
+
+  const main = document.querySelector('main');
+  if (main && !main.id) main.id = 'main-content';
+
+  // Public partner roster. Keep names in assets/partners.json so publishing a
+  // consented partner does not require editing the three localized pages.
+  const partnerWall = document.querySelector('[data-partner-wall]');
+  if (partnerWall) {
+    const empty = () => {
+      const card = document.createElement('article');
+      card.className = 'partner-empty reveal is-visible';
+      const title = document.createElement('h3');
+      title.textContent = partnerWall.dataset.emptyTitle || 'Coming soon';
+      const copy = document.createElement('p');
+      copy.textContent = partnerWall.dataset.emptyCopy || '';
+      card.append(title, copy);
+      partnerWall.replaceChildren(card);
+    };
+    const label = (type) => {
+      if (isAr) return type === 'agent' ? 'وكيل' : 'متجر';
+      if (isFr) return type === 'agent' ? 'Agent' : 'Magasin';
+      return type === 'agent' ? 'Agent' : 'Store';
+    };
+    fetch(`${sitePrefix}assets/partners.json`, { cache: 'no-cache' })
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then(({ partners }) => {
+        const publicPartners = Array.isArray(partners) ? partners.filter((partner) => partner && partner.public !== false && partner.name) : [];
+        if (!publicPartners.length) return empty();
+        const cards = publicPartners.map((partner) => {
+          const card = document.createElement('article');
+          card.className = 'partner-card reveal is-visible';
+          const top = document.createElement('div'); top.className = 'partner-card__top';
+          const monogram = document.createElement('span'); monogram.className = 'partner-monogram'; monogram.textContent = partner.name.trim().slice(0, 1).toUpperCase();
+          const kind = document.createElement('span'); kind.className = 'partner-kind'; kind.textContent = label(partner.type);
+          top.append(monogram, kind);
+          const name = document.createElement('h3'); name.textContent = partner.name;
+          const place = document.createElement('p'); place.textContent = partner.location || (isAr ? 'الجزائر' : isFr ? 'Algérie' : 'Algeria');
+          const foot = document.createElement('div'); foot.className = 'partner-card__foot'; foot.textContent = isAr ? 'شريك معتمد' : isFr ? 'Partenaire vérifié' : 'Verified partner';
+          card.append(top, name, place, foot);
+          return card;
+        });
+        partnerWall.replaceChildren(...cards);
+      })
+      .catch(empty);
+  }
+
 
   // Language switcher is static HTML in each page header (no JS injection).
   // Auto-generate footer
@@ -124,6 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="footer-links">
           <a href="${sitePrefix}blog.html">${blogLabel}</a>
           <a href="${sitePrefix}join.html">${joinLabel}</a>
+          <a href="${sitePrefix}honor-wall.html">${isRtl ? 'لوحة الشرف' : (isFr ? "Mur d'honneur" : 'Honor Wall')}</a>
           <a href="${sitePrefix}terms.html">${termsLabel}</a>
           <a href="${sitePrefix}privacy.html">${privacyLabel}</a>
           <a href="${sitePrefix}contact.html">${contactLabel}</a>
