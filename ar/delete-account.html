@@ -78,36 +78,28 @@
                     onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
                     🗑️ إرسال طلب الحذف
                 </button>
-                <button type="button" onclick="sendDeletionEmail()" style="width: 100%; margin-top: 0.75rem; padding: 0.85rem; border-radius: 12px; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.95rem; border: 2px solid #e2e8f0; cursor: pointer;">✉ إرسال الطلب عبر البريد الإلكتروني</button>
                 <p
                     style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.8;">
-                    سيتم توجيهك إلى واتساب (أو تطبيق البريد). حفاظاً على أمانك، نتحقق من أن الطلب صادر عن صاحب الحساب قبل حذف أي شيء.
+                    سيُفتح تطبيق البريد مع الطلب جاهزًا للإرسال. حفاظاً على أمانك، نتحقق من أن الطلب صادر عن صاحب الحساب قبل حذف أي شيء.
                 </p>
             </article>
         </section>
     </main>
     <script>
         function sendDeletionRequest() {
-            const email = document.getElementById('email').value.trim();
-            if (!email || !email.includes('@')) {
-                alert('يرجى إدخال بريد إلكتروني صحيح.');
-                return;
-            }
-            const message = encodeURIComponent(
-                `مرحباً، أود حذف حسابي في Waloo.\n\n` +
-                `📧 بريد الحساب: ${email}\n\n` +
-                `أفهم أن هذا الإجراء لا رجعة فيه وسيتم حذف جميع بياناتي.\n\n` +
-                `يرجى معالجة طلبي.`
-            );
-            window.open(`https://wa.me/213557368748?text=${message}`, '_blank', 'noopener');
-        }
-
-        function sendDeletionEmail() {
-            const email = document.getElementById('email').value.trim();
-            if (!email || !email.includes('@')) { alert('يرجى إدخال بريد إلكتروني صحيح.'); return; }
-            window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('حذف حسابي في Waloo') + '&body=مرحباً،%0D%0A%0D%0Aأود حذف حسابي في Waloo.%0D%0Aبريد الحساب: ' + encodeURIComponent(email);
-        }
-    </script>
+      const email = document.getElementById('email').value.trim();
+      if (!email || !email.includes('@')) { alert('يرجى إدخال بريد إلكتروني صحيح.'); return; }
+      const body = [
+        `مرحباً،`,
+        ``,
+        `أود حذف حسابي في Waloo.`,
+        `بريد الحساب: ${email}`,
+        ``,
+        `أفهم أن هذا الإجراء لا رجعة فيه وسيتم حذف جميع بياناتي.`
+      ].join('\n');
+      window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('حذف حسابي في Waloo') + '&body=' + encodeURIComponent(body);
+    }
+  </script>
 </body>
 
 </html>

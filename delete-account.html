@@ -30,11 +30,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Roboto+Slab:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./script.js">
-        function sendDeletionEmail() {
-            const email = document.getElementById('email').value.trim();
-            if (!email || !email.includes('@')) { alert('Veuillez entrer une adresse e-mail valide.'); return; }
-            window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('Suppression de mon compte Waloo') + '&body=Bonjour,%0D%0A%0D%0AJe souhaite supprimer mon compte Waloo.%0D%0AE-mail du compte : ' + encodeURIComponent(email);
-        }
 </script>
 </head>
 
@@ -80,9 +75,8 @@
           onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
           🗑️ Envoyer la demande de suppression
         </button>
-                <button type="button" onclick="sendDeletionEmail()" style="width: 100%; margin-top: 0.75rem; padding: 0.85rem; border-radius: 12px; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.95rem; border: 2px solid #e2e8f0; cursor: pointer;">✉ Envoyer la demande par e-mail</button>
         <p style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.5;">
-          Vous serez redirigé vers WhatsApp (ou votre messagerie). Pour votre sécurité, nous vérifions que la demande vient bien du titulaire du compte avant de supprimer quoi que ce soit.
+          Votre application e-mail s'ouvrira avec la demande prête à envoyer. Pour votre sécurité, nous vérifions que la demande vient bien du titulaire du compte avant de supprimer quoi que ce soit.
         </p>
       </article>
     </section>
@@ -90,17 +84,16 @@
   <script>
     function sendDeletionRequest() {
       const email = document.getElementById('email').value.trim();
-      if (!email || !email.includes('@')) {
-        alert('Veuillez entrer une adresse e-mail valide.');
-        return;
-      }
-      const message = encodeURIComponent(
-        `Bonjour, je souhaite supprimer mon compte Waloo.\n\n` +
-        `📧 Email du compte : ${email}\n\n` +
-        `Je comprends que cette action est irréversible et que toutes mes données seront supprimées.\n\n` +
-        `Merci de traiter ma demande.`
-      );
-      window.open(`https://wa.me/213557368748?text=${message}`, '_blank', 'noopener');
+      if (!email || !email.includes('@')) { alert('Veuillez entrer une adresse e-mail valide.'); return; }
+      const body = [
+        `Bonjour,`,
+        ``,
+        `Je souhaite supprimer mon compte Waloo.`,
+        `E-mail du compte : ${email}`,
+        ``,
+        `Je comprends que cette action est irréversible et que toutes mes données seront supprimées.`
+      ].join('\n');
+      window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('Suppression de mon compte Waloo') + '&body=' + encodeURIComponent(body);
     }
   </script>
 </body>

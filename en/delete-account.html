@@ -78,36 +78,28 @@
                     onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
                     🗑️ Send Deletion Request
                 </button>
-                <button type="button" onclick="sendDeletionEmail()" style="width: 100%; margin-top: 0.75rem; padding: 0.85rem; border-radius: 12px; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.95rem; border: 2px solid #e2e8f0; cursor: pointer;">✉ Send the request by email</button>
                 <p
                     style="margin-top: 1.25rem; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.5;">
-                    You will be redirected to WhatsApp (or your email app). For your security, we check that the request comes from the account holder before deleting anything.
+                    Your email app will open with the request ready to send. For your security, we check that the request comes from the account holder before deleting anything.
                 </p>
             </article>
         </section>
     </main>
     <script>
         function sendDeletionRequest() {
-            const email = document.getElementById('email').value.trim();
-            if (!email || !email.includes('@')) {
-                alert('Please enter a valid email address.');
-                return;
-            }
-            const message = encodeURIComponent(
-                `Hello, I would like to delete my Waloo account.\n\n` +
-                `📧 Account email: ${email}\n\n` +
-                `I understand this action is irreversible and all my data will be deleted.\n\n` +
-                `Please process my request.`
-            );
-            window.open(`https://wa.me/213557368748?text=${message}`, '_blank', 'noopener');
-        }
-
-        function sendDeletionEmail() {
-            const email = document.getElementById('email').value.trim();
-            if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-            window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('Delete my Waloo account') + '&body=Hello,%0D%0A%0D%0AI would like to delete my Waloo account.%0D%0AAccount email: ' + encodeURIComponent(email);
-        }
-    </script>
+      const email = document.getElementById('email').value.trim();
+      if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+      const body = [
+        `Hello,`,
+        ``,
+        `I would like to delete my Waloo account.`,
+        `Account email: ${email}`,
+        ``,
+        `I understand this action is irreversible and all my data will be deleted.`
+      ].join('\n');
+      window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('Delete my Waloo account') + '&body=' + encodeURIComponent(body);
+    }
+  </script>
 </body>
 
 </html>
