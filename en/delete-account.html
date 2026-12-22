@@ -32,6 +32,7 @@
         rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
     <script defer src="../script.js"></script>
+  <script defer src="../delete-account.js"></script>
 </head>
 
 <body>
@@ -68,14 +69,14 @@
                     <label for="email"
                         style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.5rem;">Email
                         address</label>
-                    <input type="email" id="email" autocomplete="email" onkeydown="if (event.key === 'Enter') sendDeletionRequest()" placeholder="your@email.com" required
+                    <input type="email" id="email" autocomplete="email" class="delete-email" placeholder="your@email.com" required
                         style="width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; outline: none; transition: border-color 0.2s;"
-                        onfocus="this.style.borderColor='#059669'" onblur="this.style.borderColor='#e2e8f0'" />
+                        />
                 </div>
-                <button onclick="sendDeletionRequest()"
+                <button type="button" id="delete-submit" class="delete-submit"
                     style="width: 100%; padding: 0.9rem; border-radius: 12px; background: #dc2626; color: white; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: transform 0.2s, background 0.2s;"
-                    onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'"
-                    onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                   
+                   >
                     🗑️ Send Deletion Request
                 </button>
                 <p
@@ -85,21 +86,6 @@
             </article>
         </section>
     </main>
-    <script>
-        function sendDeletionRequest() {
-      const email = document.getElementById('email').value.trim();
-      if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-      const body = [
-        `Hello,`,
-        ``,
-        `I would like to delete my Waloo account.`,
-        `Account email: ${email}`,
-        ``,
-        `I understand this action is irreversible and all my data will be deleted.`
-      ].join('\n');
-      window.location.href = 'mailto:waloo.business@gmail.com?subject=' + encodeURIComponent('Delete my Waloo account') + '&body=' + encodeURIComponent(body);
-    }
-  </script>
 </body>
 
 </html>

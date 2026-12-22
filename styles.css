@@ -1904,3 +1904,300 @@ body::before { opacity: .15; background-size: 86px 86px; }
 @media (max-width: 720px) {
   .topbar { min-height: 64px; border-radius: 16px; }.brand-mark { width: 38px; height: 38px; }.brand span { display: none; }.hero { padding: 48px 0 38px; }.hero h1 { font-size: clamp(2.55rem, 12vw, 3.55rem); }.hero-stats { grid-template-columns: 1fr; }.hero-stats div { min-height: auto; }.trust-strip { padding-bottom: 34px; }.trust-badges { grid-template-columns: 1fr; }.trust-badge + .trust-badge, .trust-badge:nth-child(3) { border-inline-start: 0; border-top: 1px solid var(--line); }.payment-strip, .how-it-works, .testimonials, .social-section { padding: 48px 0; }.proof-strip { grid-template-columns: 1fr; padding-bottom: 42px; }.section-heading h2 { max-width: none; }.payment-card { min-height: 0; }.social-section { text-align: start; }.social-links { justify-content: flex-start; }
 }
+
+/* Account deletion page (handlers moved out of inline attributes for the CSP) */
+.delete-email:focus { border-color: #059669 !important; }
+.delete-submit:hover { background: #b91c1c !important; }
+.delete-submit:active { transform: scale(0.98); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Refresh (December 2026). Last layer: overrides the rules above on every page
+   (fr, en, ar). Logical properties only, so Arabic mirrors correctly.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ink: #0b1f17;
+  --ink-soft: #3f5249;
+  --green-900: #064e3b;
+  --green-700: #047857;
+  --green-600: #059669;
+  --green-100: #d1fae5;
+  --green-50: #ecfdf5;
+  --sand-50: #fffbeb;
+  --card: #ffffff;
+  --card-line: rgba(15, 23, 42, 0.08);
+  --card-line-strong: rgba(4, 120, 87, 0.28);
+  --elev-1: 0 1px 2px rgba(11, 31, 23, 0.04), 0 4px 14px rgba(11, 31, 23, 0.05);
+  --elev-2: 0 2px 6px rgba(11, 31, 23, 0.05), 0 18px 40px rgba(11, 31, 23, 0.10);
+  --r-card: 22px;
+  --r-pill: 999px;
+}
+
+/* Type: modern sans body (no extra download), Roboto Slab kept for headings, Cairo for Arabic. */
+body {
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Cairo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(1200px 520px at 12% -8%, rgba(5, 150, 105, 0.10), transparent 60%),
+    radial-gradient(900px 460px at 96% 4%, rgba(245, 158, 11, 0.08), transparent 60%),
+    #f8faf9;
+}
+[dir="rtl"] body { font-family: 'Cairo', ui-sans-serif, system-ui, sans-serif; }
+body::before { opacity: 0.08; }
+h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+p { text-wrap: pretty; }
+.hero h1, .page-head h1 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); max-width: 12ch; }
+.section-heading h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; font-size: clamp(1.9rem, 3.4vw, 3rem); }
+[dir="rtl"] .hero h1, [dir="rtl"] .page-head h1, [dir="rtl"] .section-heading h2 { font-family: 'Cairo', sans-serif; letter-spacing: 0; line-height: 1.2; }
+.lede { color: var(--ink-soft); font-size: 1.06rem; line-height: 1.75; max-width: 54ch; }
+
+/* Eyebrows: small pill with a dot. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(4, 120, 87, 0.18);
+  border-radius: var(--r-pill);
+  background: var(--green-50);
+  color: var(--green-700);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Top bar: lighter glass, pill links. */
+.topbar {
+  border: 1px solid var(--card-line);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: var(--elev-1);
+}
+.topbar.is-scrolled { background: rgba(255, 255, 255, 0.92); box-shadow: var(--elev-2); }
+.nav-link { border-radius: var(--r-pill); transition: background-color 180ms var(--ease), color 180ms var(--ease); }
+.nav-link:hover { background: rgba(4, 120, 87, 0.07); color: var(--green-700); }
+.nav-link.active { background: var(--green-100); color: var(--green-900); }
+
+/* Buttons: pill, gradient primary, quiet secondary. */
+.btn { border-radius: var(--r-pill); font-weight: 700; letter-spacing: 0.01em; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-600), var(--green-900));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-primary:hover { box-shadow: 0 14px 30px rgba(4, 120, 87, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+.btn-secondary { background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--elev-1); color: var(--ink); }
+.btn-secondary:hover { border-color: var(--card-line-strong); transform: translateY(-1px); }
+
+/* Hero phone mockup: softer depth and a green glow behind it. */
+.hero-panel { position: relative; }
+.hero-panel::before {
+  content: '';
+  position: absolute;
+  inset: 8% 6% -4%;
+  z-index: -1;
+  border-radius: 48px;
+  background: radial-gradient(closest-side, rgba(5, 150, 105, 0.22), transparent);
+  filter: blur(28px);
+}
+.phone-frame { box-shadow: 0 30px 80px rgba(6, 78, 59, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; }
+
+/* Shared card look: solid white, hairline border, soft layered shadow, gentle lift. */
+.payment-card, .step-card, .feature-card, .info-card, .role-card, .contact-card, .testimonial-card,
+.privacy-card, .faq-item, .proof-strip div, .terms-meta-card, .trust-badges {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--elev-1);
+}
+.payment-card, .step-card, .feature-card, .info-card, .role-card, .contact-card, .testimonial-card, .privacy-card { border-radius: var(--r-card); }
+.payment-card, .step-card, .feature-card, .info-card, .role-card, .contact-card, .testimonial-card, .proof-strip div {
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+}
+.payment-card:hover, .step-card:hover, .feature-card:hover, .info-card:hover, .role-card:hover, .contact-card:hover,
+.testimonial-card:hover, .proof-strip div:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-line-strong);
+  box-shadow: var(--elev-2);
+}
+
+/* Payment methods: the emoji sits in a tinted tile instead of floating. */
+.payment-card { text-align: start; }
+.payment-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--green-50), #f0fdf4);
+  border: 1px solid rgba(4, 120, 87, 0.12);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.payment-card:nth-child(4n + 2) .payment-icon { background: linear-gradient(160deg, var(--sand-50), #fff7ed); border-color: rgba(217, 119, 6, 0.14); }
+.payment-card strong { font-size: 1.08rem; }
+.payment-card span { color: var(--ink-soft); }
+
+/* Trust strip: four quiet columns. */
+.trust-badges { border-radius: 20px; }
+.trust-badge-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--green-50);
+  font-size: 1.05rem;
+}
+
+/* Store categories: accent bar on the reading side. */
+.proof-strip div { position: relative; border-radius: 18px; overflow: hidden; }
+.proof-strip div::before {
+  content: '';
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--green-600), #34d399);
+}
+[dir="rtl"] .proof-strip div::before { border-radius: 3px 0 0 3px; }
+.proof-strip strong { color: var(--green-900); font-size: 0.86rem; }
+.proof-strip span { color: var(--ink-soft); font-size: 0.8rem; }
+
+/* How it works (the section with the steps; the FAQ shares the class): a deep green band. */
+html { overflow-x: clip; }
+.how-it-works:has(.steps-grid) {
+  position: relative;
+  isolation: isolate;
+  padding-block: 80px;
+}
+.how-it-works:has(.steps-grid)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  /* Full viewport width from inside the centred shell, without widening the page. */
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  background:
+    radial-gradient(600px 300px at 15% 0%, rgba(52, 211, 153, 0.18), transparent 70%),
+    linear-gradient(180deg, #064e3b, #053b2d);
+}
+.how-it-works:has(.steps-grid) .section-heading h2, .how-it-works:has(.steps-grid) .section-heading p { color: #fff; }
+.how-it-works:has(.steps-grid) .eyebrow { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.18); color: #a7f3d0; }
+.how-it-works .step-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.how-it-works .step-card:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(167, 243, 208, 0.4); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2); }
+.how-it-works .step-card h3 { color: #fff; }
+.how-it-works .step-card p { color: rgba(236, 253, 245, 0.78); }
+.step-card span {
+  background: linear-gradient(135deg, #34d399, var(--green-600));
+  color: #052e22;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(52, 211, 153, 0.3);
+}
+
+/* FAQ: roomier rows, the + turns into a × when open. */
+.faq-item { border-radius: 16px; }
+.faq-item summary { font-weight: 700; }
+.faq-item summary::after { background: var(--green-50); color: var(--green-700); transition: transform 220ms var(--ease), background-color 220ms var(--ease); }
+.faq-item[open] { border-color: var(--card-line-strong); }
+.faq-item[open] summary::after { transform: rotate(45deg); background: var(--green-100); }
+.faq-item p { color: var(--ink-soft); }
+
+/* Social links: round tiles. */
+.social-icon { border: 1px solid var(--card-line); background: var(--card); box-shadow: var(--elev-1); transition: transform 180ms var(--ease), border-color 180ms var(--ease); }
+.social-icon:hover { transform: translateY(-2px); border-color: var(--card-line-strong); }
+
+/* Cookie notice: a floating card instead of a full-width bar over the page. */
+.cookie-banner {
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: auto;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 14px 16px;
+  gap: 10px 12px;
+  justify-content: flex-start;
+  border: 1px solid var(--card-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--elev-2);
+}
+.cookie-banner p { flex: 1 1 220px; color: var(--ink-soft); }
+.cookie-banner button { border-radius: var(--r-pill); padding: 0.55rem 1.1rem; }
+.cookie-accept { background: linear-gradient(135deg, var(--green-600), var(--green-900)); }
+
+/* Legal pages: calmer reading column. */
+.terms-section h2, .privacy-card h2 { letter-spacing: -0.02em; }
+.terms-number { background: var(--green-50); color: var(--green-700); border-radius: 10px; }
+.terms-list li::marker { color: var(--green-600); }
+
+/* Footer: a light card band. */
+.site-footer { border-top: 1px solid var(--card-line); }
+.footer-links a { color: var(--ink-soft); }
+.footer-links a:hover { color: var(--green-900); background: var(--green-50); }
+
+/* Tablet */
+@media (max-width: 960px) {
+  .hero h1 { max-width: 14ch; }
+  .how-it-works:has(.steps-grid) { padding-block: 64px; }
+}
+
+/* Phones: two-up grids instead of one long column, tighter sections. */
+@media (max-width: 720px) {
+  .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3.1rem); }
+  .lede { font-size: 1rem; }
+  .payment-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .payment-card { padding: 18px 14px; }
+  .payment-icon { width: 46px; height: 46px; margin-bottom: 12px; border-radius: 14px; font-size: 1.4rem; }
+  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .proof-strip div { min-height: 0; padding: 14px 12px 14px 16px; }
+  [dir="rtl"] .proof-strip div { padding: 14px 16px 14px 12px; }
+  .proof-strip span { font-size: 0.76rem; }
+  .trust-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-badge + .trust-badge { border-top: 0; }
+  .trust-badge:nth-child(even) { border-inline-start: 1px solid var(--line); }
+  .trust-badge:nth-child(odd) { border-inline-start: 0; }
+  .trust-badge:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .how-it-works:has(.steps-grid) { padding-block: 52px; }
+  .step-card { padding: 20px; }
+  .cookie-banner { bottom: 12px; left: 12px; right: 12px; }
+}
+@media (max-width: 380px) {
+  .payment-methods, .proof-strip { grid-template-columns: 1fr; }
+}
+.section-heading h2 { max-width: 22ch; }
+/* Feature cards: titles on one line when they fit, no decorative circle over the text. */
+.feature-card h2 { max-width: none; margin-top: 16px; }
+.feature-card::after { display: none; }
+.feature-index { background: linear-gradient(135deg, var(--green-50), var(--sand-50)); border: 1px solid rgba(4, 120, 87, 0.12); }
+/* Legal pages (terms, privacy): title in the heading face, sized to its card. */
+.terms-intro h1 {
+  max-width: 16ch;
+  font-family: 'Roboto Slab', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.3rem, 4.2vw, 3.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+[dir="rtl"] .terms-intro h1 { font-family: 'Cairo', sans-serif; letter-spacing: 0; line-height: 1.2; }
+.terms-intro { background: linear-gradient(160deg, #ffffff, #f6fbf8); border-color: var(--card-line); box-shadow: var(--elev-1); }
+/* Arabic letters must stay joined: no letter spacing on small labels. */
+[dir="rtl"] .eyebrow, [dir="rtl"] .terms-kicker, [dir="rtl"] .section-label, [dir="rtl"] .tag, [dir="rtl"] .pill { letter-spacing: 0; }
